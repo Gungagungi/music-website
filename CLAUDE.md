@@ -273,10 +273,10 @@ sous-domaines de `lambertdeharosanchez.com` ; les anciennes adresses `sslip.io` 
 ou casser cette pile coupe donc quatre sites, pas un : toute modification du `Caddyfile` ou du
 réseau se vérifie contre chacun d'eux.
 
-Il relaie aussi les deux jeux Godot (`mecha-survivant-2`, `hells-survivant-2`) sur l'**adresse IP
+Il relaie aussi trois jeux Godot (`mecha-survivant-2`, `mecha-survivant-2-3d`, `hells-survivant-2`) sur l'**adresse IP
 nue** du serveur, `https://<ip>/<jeu>/`, quand `GAMES_IP_ADDRESS` est renseignée (vide : bloc
 servi en HTTP sur `:8089`, dans le conteneur seulement). Les jeux restent hébergés sur GitHub
-Pages (`~/dev/perso/games`) : le VPS ne fait que `reverse_proxy`, la racine liste les deux jeux et
+Pages (`~/dev/perso/games`) : le VPS ne fait que `reverse_proxy`, la racine liste les trois jeux et
 tout le reste répond 404. Le certificat d'IP Let's Encrypt n'existe qu'en profil `shortlived`
 (~6 jours, renouvelé par Caddy). Deux pièges, tous deux résolus dans `docker-compose.yml` :
 `GAMES_IP_SNI_OPTION` (`default_sni`, indispensable car un navigateur n'envoie pas de SNI pour une
