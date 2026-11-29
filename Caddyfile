@@ -308,14 +308,16 @@
 	redir https://{legacy_target}{uri} 308
 }
 
-# The two Godot games (mecha-survivant-2, hells-survivant-2), reachable straight
+# The three Godot games (mecha-survivant-2, its 3D port mecha-survivant-2-3d,
+# hells-survivant-2), reachable straight
 # from the server's IP address, in HTTPS:
 #   https://<ip>/mecha-survivant-2/
+#   https://<ip>/mecha-survivant-2-3d/
 #   https://<ip>/hells-survivant-2/
 #
 # Relayed, not hosted: the games live on GitHub Pages (~/dev/perso/games), whose
 # CI builds the Godot exports on every push. Proxying keeps a single build and
-# a single source of truth; the VPS only carries the bytes. Both exports are
+# a single source of truth; the VPS only carries the bytes. All three exports are
 # single-threaded, so no COOP/COEP headers are needed on top of what Pages
 # sends.
 #
@@ -325,7 +327,7 @@
 # certificates. See the `games-ip-tls` snippet and the global options at the
 # top of this file.
 #
-# One IP, one root: the root lists the two games, anything else is a 404 so
+# One IP, one root: the root lists the three games, anything else is a 404 so
 # the rest of the Pages site does not leak out under the IP.
 {$GAMES_IP_ADDRESS::8089} {
 	{$GAMES_IP_TLS}
@@ -339,9 +341,10 @@
 	# Pages would answer these itself, but with a redirect to its own domain,
 	# which would change the address bar.
 	redir /mecha-survivant-2 /mecha-survivant-2/ permanent
+	redir /mecha-survivant-2-3d /mecha-survivant-2-3d/ permanent
 	redir /hells-survivant-2 /hells-survivant-2/ permanent
 
-	@jeux path /mecha-survivant-2/* /hells-survivant-2/*
+	@jeux path /mecha-survivant-2/* /mecha-survivant-2-3d/* /hells-survivant-2/*
 	handle @jeux {
 		# Over HTTPS, Caddy already sends the upstream's own Host, which is
 		# what Pages routes on.
@@ -359,6 +362,7 @@
 <h1>Jeux</h1>
 <ul>
 <li><a href="/mecha-survivant-2/">Mecha Survivant 2</a></li>
+<li><a href="/mecha-survivant-2-3d/">Mecha Survivant 2 — 3D</a></li>
 <li><a href="/hells-survivant-2/">Hell's Survivant 2</a></li>
 </ul>
 </body>
