@@ -135,5 +135,20 @@ jobs:
         with:
           path: site
 
+      # A single retry, after a pause. deploy-pages looks the artifact up by
+      # listing the run's artifacts, and that listing lags the upload: on
+      # 2026-12-09 and 2026-12-14 the lookup ran ~0.5 s after "successfully
+      # finalized" and found nothing, although the artifact was there when the
+      # run ended. The lookup fails before any deployment is created, so the
+      # second attempt starts clean; if it fails too, the job goes red.
       - id: deploiement
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait for the artifact listing to catch up
+        if: steps.deploiement.outcome == 'failure'
+        run: sleep 20
+
+      - id: deploiement-reprise
+        if: steps.deploiement.outcome == 'failure'
         uses: actions/deploy-pages@v5
