@@ -134,11 +134,23 @@ export const PRODUCTS = {
     sku: 'GIB-SGSTAN-004',
     brand: 'Gibson',
   },
-  /** Reserved for the "never below zero" spec. */
+  /** Reserved for the "never below zero" spec (TC-401). */
   stockFloor: {
     slug: 'epiphone-les-paul-classic',
     sku: 'EPI-LESPAU-005',
     brand: 'Epiphone',
+  },
+  /**
+   * Reserved for the "no partial order" spec (TC-403). It used to share
+   * `stockFloor`: under `fullyParallel` its `stock: 1` landed between TC-401
+   * forcing the stock to 2 and reading it back, and TC-401 failed with
+   * "expected 2, received 1" — a refused order seemingly consuming a unit,
+   * exactly the defect it hunts, caused by nothing but the shared shelf.
+   */
+  noPartialOrder: {
+    slug: 'cort-earth-70-op',
+    sku: 'COR-EARTH7-019',
+    brand: 'Cort',
   },
   /**
    * Reserved for the "a favourite shows today's state" spec, which forces the

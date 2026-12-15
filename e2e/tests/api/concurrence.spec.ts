@@ -131,7 +131,7 @@ test.describe('API — concurrence et atomicité', () => {
       annotation: [testCase('TC-403', 'Aucune commande partielle'), covers('REQ-DATA-03')],
     },
     async ({ authedApi, api }) => {
-      const product = PRODUCTS.stockFloor;
+      const product = PRODUCTS.noPartialOrder;
       await api.seed({ stock: [{ slug: product.slug, quantity: 1 }] });
 
       await authedApi.addToCartAndTrack({ sku: product.sku, quantity: 1 });
